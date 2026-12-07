@@ -30,7 +30,16 @@ a:hover { text-decoration-color: currentColor }
 .top a { display: inline-flex; align-items: center; min-height: 44px; color: var(--quiet); text-decoration: none; white-space: nowrap }
 .top a[aria-current] { color: var(--ink); font-weight: 650 }
 .top a:is(:hover, [aria-current]) { text-decoration: underline }
-.top { position: relative; isolation: isolate; flex-wrap: nowrap; border-radius: 999px }
+.top {
+  --compact-gap: 12px;
+  --compact-padding: 10px;
+  position: relative; isolation: isolate; flex-wrap: nowrap; border-radius: 14px;
+  transition: column-gap .32s cubic-bezier(.22, 1, .36, 1),
+    padding .32s cubic-bezier(.22, 1, .36, 1), border-radius .32s cubic-bezier(.22, 1, .36, 1);
+}
+.site-header[data-scrolled] .top {
+  column-gap: var(--compact-gap); padding: 0 var(--compact-padding); border-radius: 999px;
+}
 .top::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   border: 1px solid #24252920; border-radius: inherit;
@@ -118,6 +127,8 @@ footer { display: flex; justify-content: space-between; gap: 12px; border-top: 1
   .top {
     flex-wrap: nowrap; gap: clamp(6px, 2.45vw, 11px); padding: 0 clamp(8px, 3vw, 13px);
     font-size: clamp(11px, 3.3vw, 13px);
+    --compact-gap: clamp(5px, 1.8vw, 8px);
+    --compact-padding: 8px;
   }
 }
 
@@ -169,4 +180,4 @@ footer { display: flex; justify-content: space-between; gap: 12px; border-top: 1
   .hero-profile .lede { font-size: 1.12rem }
 }
 
-@media (prefers-reduced-motion: reduce) { .top::before { transition: none } }
+@media (prefers-reduced-motion: reduce) { .top, .top::before { transition: none } }
