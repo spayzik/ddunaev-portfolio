@@ -126,3 +126,36 @@ footer { display: flex; justify-content: space-between; gap: 12px; border-top: 1
   .work-chain { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 400px }
   .work-chain li:nth-child(2)::after { display: none }
 }
+
+.hero-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(92px, 16vw, 112px);
+  grid-template-areas: "identity photo" "lede photo";
+  column-gap: 22px;
+  align-items: start;
+}
+.hero-identity { grid-area: identity; min-width: 0 }
+.hero-profile .lede { grid-area: lede; min-width: 0 }
+.hero-portrait {
+  grid-area: photo;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+@media (max-width: 560px) {
+  .hero-profile {
+    grid-template-columns: minmax(0, 1fr) clamp(60px, 17vw, 76px);
+    grid-template-areas: "identity photo" "lede lede";
+    column-gap: 12px;
+    row-gap: 12px;
+    align-items: center;
+  }
+  .hero-profile h1 { font-size: clamp(1.7rem, 8.5vw, 2.12rem); margin-bottom: 0 }
+  .hero-portrait { border-radius: 9px }
+  .hero-profile .lede { font-size: 1.12rem }
+}
+@media (max-width: 450px) {
+  .top { gap: 0 12px; padding-inline: 8px }
+  .top a { min-height: 44px }
+}
