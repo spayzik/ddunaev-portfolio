@@ -1,9 +1,39 @@
-# Portfolio visual direction
+# Дизайн портфолио
 
-The existing editorial structure and section order stay. December 7, 2026: inspected the two supplied screenshots for the shallow, outlined contact rows and circular icon surfaces. The supplied Syntra component uses an isometric ceramic stack with an exploded state and a softly masked floor grid. This site reinterprets those devices as an original grayscale SVG: five stages of work from requirements to operation. Apple, Linear and Vercel inform the requested direction; the supplied screenshots and code are the implementation reference.
+Статус: основной документ для всех страниц и будущих правок. При изменении интерфейса сначала сверяйся с ним. В споре между новым декоративным приёмом и читаемостью выигрывает читаемость.
 
-Cool-gray background, near-black text, thin gray boundaries, generous whitespace, narrower article measure. Hero is two columns on wide screens, linear on phones. A floating icon dock shortcuts page-level navigation; native disclosures keep details accessible on click, touch and keyboard. Hover offers previews without moving rows. Motion belongs to the hero spotlight, layered diagram and local feedback; reduced motion uses static states. Keep the site framework-free.
+## Направление
 
-## Rollback
+Личный инженерный сайт, который читается как аккуратное резюме с подробными кейсами. На главной достаточно имени, специализации, нескольких строк о работе и понятных ссылок. Детали открываются на страницах проектов.
 
-Return to the previous editorial layout and centered sticky navigation. The only global visual change is cooler gray paper. Keep the deeper writeups; move the layered illustration to Supplie as a pipeline explainer. The lower homepage uses the horizontal numbered steps pattern from https://21st.dev/@adit-firdaus/components/steps, implemented in static HTML and CSS.
+- [alexsabelnikov.ru](https://alexsabelnikov.ru/) — основной ориентир: короткое вступление, редакционная колонка, списки работ и отдельные статьи.
+- [Apple](https://www.apple.com/) — мягкий светлый фон, спокойные нейтральные оттенки и воздух.
+- [Linear](https://linear.app/) — компактная типографика, тонкие границы и заметное, но тихое состояние наведения.
+- [Vercel](https://vercel.com/) — нейтральная палитра и ясная иерархия ссылок.
+
+Ориентиры описывают свойства, которые берём в свою систему. Главные страницы чужих продуктов не копируем.
+
+## Визуальные правила
+
+| Элемент | Правило |
+| --- | --- |
+| Фон | Светлый холодный серый `#f5f5f7` по всему сайту. Одна непрерывная поверхность. |
+| Текст | Основной `#242529`, описания `#474950`, метаданные `#5c5e65`. Ссылки — нейтральный графит, фокус — `#3c5378`. |
+| Разделители | `#dcdde2`, одна тонкая линия. Без рамки вокруг каждого блока. |
+| Шрифт | Системный sans-serif с кириллицей. Основной текст 16 px / 1,62; навигация и метаданные 13 px. |
+| Заголовки | H1 29–36 px, H2 21 px, H3 17 px. Внутренние подзаголовки статьи 17 px. |
+| Колонка | До 700 px; текст статьи — до 65 знаков в строке. Боковые поля от 18 px. |
+| Ритм | 24 px между разделами, 12–14 px внутри списков, 8–12 px между связанными элементами. |
+
+## Компоненты и страницы
+
+- Верхнее меню по центру. Меню остаётся видимым при прокрутке, активный раздел различим без цвета. На узком экране допустимы два ряда; ссылки доступны по Tab.
+- Первый экран — имя, роль, короткое описание и обычные ссылки на резюме и GitHub. Без большого промоблока, иллюстрации и декоративного фона.
+- Опыт, кейсы, проекты и заметки — строки с названием и коротким описанием. Даты и категории идут отдельной колонкой там, где есть место. На телефоне метаданные над заголовком. Внутри кейса — задача, личный вклад и результат.
+- «Как я работаю» — короткий абзац и ссылка на подробное описание. Без шкалы шагов, номеров и карточек.
+- Контакты — обычные ссылки. Док, плитки, плашки и декоративные бейджи не используются.
+- Иллюстрация допустима, когда помогает понять проект. У Supplie схема находится внутри раскрываемого блока в самом кейсе. Декор не участвует в навигации.
+
+## Поведение и проверка
+
+Работаем на существующих HTML и CSS, без нового UI-фреймворка. Анимации ограничены коротким откликом ссылок и необязательной схемой в кейсе. `prefers-reduced-motion` отключает движение. Новые страницы используют общие токены и разметку списков. Перед публикацией проверяем главную, список кейсов и один длинный кейс на широком и узком экране: нет горизонтальной прокрутки, заголовки не расползаются, ссылки и раскрытие доступны с клавиатуры.
