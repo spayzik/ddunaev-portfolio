@@ -153,7 +153,7 @@ footer { display: flex; justify-content: space-between; gap: 12px; border-top: 1
 
 .hero-profile {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(92px, 16vw, 112px);
+  grid-template-columns: minmax(0, 1fr) clamp(104px, 17vw, 128px);
   grid-template-areas: "identity photo" "lede photo";
   column-gap: 22px;
   align-items: start;
@@ -169,7 +169,7 @@ footer { display: flex; justify-content: space-between; gap: 12px; border-top: 1
 }
 @media (max-width: 560px) {
   .hero-profile {
-    grid-template-columns: minmax(0, 1fr) clamp(60px, 17vw, 76px);
+    grid-template-columns: minmax(0, 1fr) clamp(66px, 19vw, 86px);
     grid-template-areas: "identity photo" "lede lede";
     column-gap: 12px;
     row-gap: 12px;
