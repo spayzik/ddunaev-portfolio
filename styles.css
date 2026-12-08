@@ -226,3 +226,13 @@ footer { display: flex; justify-content: space-between; gap: 12px; border-top: 1
 @media (max-width: 350px) {
   .top { --compact-padding: 10px; padding-inline: 10px; column-gap: 6px }
 }
+
+.top { --compact-padding: 32px; --compact-gap: 16px; padding-inline: 33px }
+.site-header[data-scrolled] .top { min-height: 53px }
+@media (max-width: 450px) {
+  .top { --compact-padding: clamp(14px, 5vw, 22px); --compact-gap: clamp(5px, 1.65vw, 8px); padding-inline: clamp(15px, 5vw, 23px) }
+  .site-header[data-scrolled] .top { min-height: 50px }
+}
+@media (max-width: 350px) {
+  .top { padding-inline: 13px; column-gap: 6px }
+}
