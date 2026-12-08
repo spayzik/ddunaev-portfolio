@@ -215,3 +215,14 @@ footer { display: flex; justify-content: space-between; gap: 12px; border-top: 1
   .experience-list .entry-field { margin-top: 17px }
   .metrics { gap: 10px 13px }
 }
+
+.stack:not(.experience-list) > article + article { margin-top: 20px; padding-top: 25px }
+#projects .rows article + article, #personal .rows article + article { margin-top: 10px; padding-top: 20px }
+.top { --compact-padding: 23px; padding-inline: 25px }
+.site-header[data-scrolled] .top { min-height: 48px; align-items: center }
+@media (max-width: 450px) {
+  .top { --compact-padding: clamp(14px, 4vw, 18px); padding-inline: clamp(14px, 4.2vw, 19px) }
+}
+@media (max-width: 350px) {
+  .top { --compact-padding: 10px; padding-inline: 10px; column-gap: 6px }
+}
