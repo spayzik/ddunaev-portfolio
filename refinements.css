@@ -1,0 +1,22 @@
+/* Motion polish: calm, content-first, no hidden reading content. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  a { transition: color .2s ease, text-decoration-color .2s ease }
+  .hero-portrait { transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease }
+  .hero-portrait:hover { transform: translateY(-2px); box-shadow: 0 12px 25px #24252920 }
+  .rows article, .stack article { transition: border-color .25s ease }
+  .rows article:hover, .stack article:hover { border-color: #b7bac2 }
+  .case-links svg { transition: transform .2s ease }
+  .case-links a:hover svg { transform: translate(2px,-2px) }
+  .core-caption i { transition: transform .2s ease }
+  .core[open] .core-caption i { transform: rotate(90deg) }
+}
+body {
+  background: radial-gradient(ellipse 75% 420px at 50% -150px, #fff 0%, transparent 100%), var(--surface);
+}
+.top::before { background: #f7f7f9e8 }
+.core-caption { text-decoration-thickness: 1px }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important }
+}
