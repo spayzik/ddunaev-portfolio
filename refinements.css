@@ -20,3 +20,10 @@ body {
   html { scroll-behavior: auto }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important }
 }
+
+/* Continuous page surface and understated navigation cues. */
+html { min-height: 100%; background: #f5f5f7 }
+body { min-height: 100vh; background-color: #f5f5f7; background-repeat: no-repeat }
+main a:not(.skip) { text-decoration-line: underline; text-decoration-color: #b7bac2; text-decoration-thickness: 1px; text-underline-offset: .22em }
+main a:hover, main a:focus-visible { color: #53677d; text-decoration-color: currentColor }
+.rows h3 a, .stack h3 a { text-decoration-color: #b7bac2 }
